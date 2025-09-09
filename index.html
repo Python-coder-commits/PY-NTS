@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Notes - MADE BY SIDDHARTH</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #232526 0%, #414345 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow-x: hidden;
+        }
+        .container {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            padding: 40px 30px 30px 30px;
+            max-width: 600px;
+            width: 90vw;
+            opacity: 0;
+            transform: translateY(80px) scale(0.95) rotateX(30deg);
+            animation: entry 1.2s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+            animation-delay: 0.2s;
+        }
+        @keyframes entry {
+            0% {
+                opacity: 0;
+                transform: translateY(80px) scale(0.95) rotateX(30deg);
+            }
+            60% {
+                opacity: 1;
+                transform: translateY(-10px) scale(1.03) rotateX(-5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotateX(0deg);
+            }
+        }
+        h1 {
+            text-align: center;
+            color: #232526;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #555;
+            font-size: 1.1em;
+            margin-bottom: 25px;
+        }
+        textarea {
+            width: 100%;
+            min-height: 250px;
+            border-radius: 10px;
+            border: 1px solid #bbb;
+            padding: 15px;
+            font-size: 1.1em;
+            resize: vertical;
+            background: #f7f7f7;
+            transition: box-shadow 0.2s;
+        }
+        textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #23252644;
+        }
+        .save-btn {
+            display: block;
+            margin: 20px auto 0 auto;
+            padding: 10px 30px;
+            background: linear-gradient(90deg, #232526 0%, #414345 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .save-btn:hover {
+            background: linear-gradient(90deg, #414345 0%, #232526 100%);
+            transform: scale(1.05);
+        }
+        .footer {
+            margin-top: 30px;
+            color: #fff;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px #23252688;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Python Notes</h1>
+        <div class="subtitle">Edit your notes below. Only this PC can view and edit them.</div>
+        <textarea id="notes" placeholder="Write your Python notes here..."></textarea>
+        <button class="save-btn" onclick="saveNotes()">Save Notes</button>
+    </div>
+    <div class="footer">MADE BY SIDDHARTH</div>
+    <script>
+        // Load notes from localStorage
+        function loadNotes() {
+            const notes = localStorage.getItem('python_notes');
+            if (notes) {
+                document.getElementById('notes').value = notes;
+            }
+        }
+        // Save notes to localStorage
+        function saveNotes() {
+            const notes = document.getElementById('notes').value;
+            localStorage.setItem('python_notes', notes);
+            // Optional: show a quick save confirmation
+            const btn = document.querySelector('.save-btn');
+            btn.textContent = 'Saved!';
+            setTimeout(() => btn.textContent = 'Save Notes', 1200);
+        }
+        window.onload = loadNotes;
+    </script>
+</body>
+</html>
